@@ -28,7 +28,10 @@
             pkgs-playwright.playwright-driver
           ];
           shellHook = ''
-            export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
+            # The shell injects an alsa-lib built against a newer glibc than the pinned
+        # playwright browsers use, which breaks headless Chromium (GLIBC_2.43 not found).
+        unset LD_LIBRARY_PATH
+        export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
             export PLAYWRIGHT_BROWSERS_PATH=${pkgs-playwright.playwright-driver.browsers}
           '';
         };
