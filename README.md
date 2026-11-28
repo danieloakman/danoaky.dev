@@ -38,6 +38,12 @@ Cloudflare Web Analytics beacon is added in `src/routes/+layout.svelte` for prod
 The site is prerendered, so the token is read at **build time** (`$env/static/public`). Set it where the build runs:
 
 - Cloudflare dashboard: Workers & Pages > `danoaky-dot-dev` > Settings > Build > **Build variables and secrets** > add `PUBLIC_CF_BEACON_TOKEN` (not the runtime "Variables & Secrets"). Then trigger a new build (push to main or retry build).
+- Encrypted env: `.env.dev` is committed, encrypted with [dotenvx](https://dotenvx.com). Private key lives in `pass` (`api_keys/personal/danoaky_dev/dotenvx_private_key_dev`).
+  - `bun env:keys pull` writes `.env.keys` from pass (needed once per checkout)
+  - `bun env:load dev` decrypts `.env.dev` into `.env`
+  - `bun env:edit dev` decrypts, opens `$EDITOR`, re-encrypts
+  - `bun env:keys push` stores a new private key in pass after first-time `dotenvx encrypt`
+  - The Cloudflare build reads its own build variable, not `.env.dev`.
 - Local prod build: `PUBLIC_CF_BEACON_TOKEN=<token> bun run build` (see `.env.example`).
 
 Token: Cloudflare dashboard > Analytics & Logs > Web Analytics > Manage site > the `token` in the `data-cf-beacon` snippet.
