@@ -31,6 +31,25 @@ You can preview the production build with `bun preview`.
 
 Merging to main will trigger a deployment to Cloudflare Workers which pushes the latest changes in main to [danoaky.dev](https://danoaky.dev).
 
+## Web Analytics
+
+Cloudflare Web Analytics beacon is added in `src/routes/+layout.svelte` for production builds only, when `PUBLIC_CF_BEACON_TOKEN` is set. Unset means no script.
+
+The site is prerendered, so the token is read at **build time** (`$env/static/public`). Set it where the build runs:
+
+- Cloudflare dashboard: Workers & Pages > `danoaky-dot-dev` > Settings > Build > **Build variables and secrets** > add `PUBLIC_CF_BEACON_TOKEN` (not the runtime "Variables & Secrets"). Then trigger a new build (push to main or retry build).
+- Encrypted env: `.env.dev` is committed, encrypted with [dotenvx](https://dotenvx.com). Private key lives in `pass` (`api_keys/personal/danoaky_dev/dotenvx_private_key_dev`).
+  - `bun env:keys pull` writes `.env.keys` from pass (needed once per checkout)
+  - `bun env:load dev` decrypts `.env.dev` into `.env`
+  - `bun env:edit dev` decrypts, opens `$EDITOR`, re-encrypts
+  - `bun env:keys push` stores a new private key in pass after first-time `dotenvx encrypt`
+  - The Cloudflare build reads its own build variable, not `.env.dev`.
+- Local prod build: `PUBLIC_CF_BEACON_TOKEN=<token> bun run build` (see `.env.example`).
+
+Token: Cloudflare dashboard > Analytics & Logs > Web Analytics > Manage site > the `token` in the `data-cf-beacon` snippet.
+
+No CSP is configured in this repo (no `_headers`, no `kit.csp`). If one is added, allow `script-src https://static.cloudflareinsights.com/beacon.min.js` and `connect-src https://cloudflareinsights.com`.
+
 ## Generating Resume
 
 Two versions are produced, following career coach feedback:

@@ -14,7 +14,10 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
 		"upgrade-interactive": "bunx npm-check-updates -i -c 7",
-		"create-resume": "bun run scripts/create-resume.ts"
+		"create-resume": "bun run scripts/create-resume.ts",
+		"env:load": "bun run scripts/env-load.ts",
+		"env:edit": "bun run scripts/env-edit.ts",
+		"env:keys": "bun run scripts/env-keys.ts"
 	},
 	"engines": {
 		"node": ">=22.0.0"
@@ -26,6 +29,7 @@
 		"playwright-core": "1.62.1"
 	},
 	"devDependencies": {
+		"@dotenvx/dotenvx": "^2.38.2",
 		"@eslint/compat": "^2.1.0",
 		"@eslint/js": "^10.0.1",
 		"@lucide/svelte": "^1.28.0",

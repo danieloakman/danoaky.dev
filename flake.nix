@@ -26,6 +26,7 @@
           packages = with pkgs; [
             bun
             poppler-utils
+            wrangler
             pkgs-playwright.playwright-driver
           ];
           shellHook = ''
