@@ -115,7 +115,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
-					metric('customers or downloads supported, test coverage, release speed'),
+					'Worked on TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
 					'Maintained and improved a large, established TypeScript codebase, meeting client needs consistently.',
 					'Updated the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Applied CI/CD and Playwright automated tests to protect reliability and quality.',
@@ -134,7 +134,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'contract',
 				note: 'Contract, concurrent with Tiny Technologies and FrogCo',
 				bullets: both([
-					`${TODO_PREFIX}: add one outcome from the consultancy; no details are recorded in the repo or meeting notes.`,
+					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.',
 					'Advised on strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
 					'Mentored engineers and aligned engineering with stakeholders.'
@@ -144,7 +144,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						metric('documents processed, extraction accuracy, customers served'),
+						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity.',
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
@@ -337,4 +337,4 @@ export const projectsFor = (variant: ResumeVariant): ProjectView[] =>
 /** Follows the Prima Careers exit statement guide: context, normalisation, value, forward focus. */
 export const EXIT_STATEMENT = `Following a company restructure at Future Secure AI that included widespread redundancies, my role was one of those affected. I valued the collaboration within the team and I am proud of the AI assistants and workflows we delivered together. I am now focused on senior software engineering roles where I can apply those skills at ${TODO_PREFIX}: name the target company and one specific project or goal that attracts you.`;
 
-export const EDUCATION_TODO = `${TODO_PREFIX}: add AWS Partner accreditation details (what it covered, credential ID).`;
+export const EDUCATION_TODO = `${TODO_PREFIX}: add AWS Partner accreditation credential ID (not found online).`;
