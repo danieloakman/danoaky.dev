@@ -264,7 +264,7 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	},
 	{
 		title: 'Adaptable and growing',
-		content: 'Worked across startup and remote teams, with prior team lead experience.'
+		content: 'Progressed from Trainee to Team Lead, and worked across startup and remote teams.'
 	},
 	{
 		title: 'Community-minded',
