@@ -57,7 +57,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 	{
 		company: 'Future Secure AI',
 		about: both(
-			`${TODO_PREFIX}: one sentence on what Future Secure AI does, for non-technical readers.`
+			'AI consultancy that designs, builds and runs AI Co-Workers (AICWs): digital colleagues that automate and enhance complex workflows for large enterprise clients.'
 		),
 		stints: [
 			{
@@ -69,15 +69,13 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
 						'Integrated document AI (AWS Textract) into scalable, dependable pipelines.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.',
-						metric(
-							'documents processed via Textract, retrieval accuracy gain, reliability gain from guardrails'
-						)
+						'Delivered AI Co-Workers for a large banking client, improving efficiency and cutting several manual admin tasks.'
 					],
 					app: [
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.',
-						metric('users or processes supported, time saved, reliability gain')
+						'Delivered AI Co-Workers for a large banking client, improving efficiency and cutting several manual admin tasks.'
 					]
 				}
 			}
@@ -96,13 +94,13 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Contributed to FrogBox Play, where AI cuts cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
 						'Optimised video streaming for a large user base.',
-						metric('concurrent users, latency or load-time gain, hours of video processed')
+						'FrogBox Play has over 10,000 downloads on Google Play.'
 					],
 					app: [
 						'Engineered the FrogBox Play mobile app for iOS and Android with React Native and Reanimated gestures.',
 						'Optimised video streaming for a large number of users and network requests.',
 						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services.',
-						metric('concurrent users, latency gain, deployment frequency')
+						'FrogBox Play has over 10,000 downloads on Google Play.'
 					]
 				}
 			}
@@ -175,7 +173,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 					'Mentored students through a regular meeting schedule I set up with each of them.',
 					'Adapted my teaching to suit each student’s abilities and needs.',
 					'Communicated clearly and patiently, building trust with students.',
-					`${TODO_PREFIX}: add an outcome (student results or feedback).`
+					'Helped students better understand the subject matter and improve their class assignments.'
 				])
 			}
 		]
