@@ -64,18 +64,18 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
+						'Delivered AI Co-Workers for a large banking client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
 						'Integrated document AI (AWS Textract) into scalable, dependable pipelines.',
-						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.',
-						'Delivered AI Co-Workers for a large banking client, improving efficiency and cutting several manual admin tasks.'
+						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
+						'Delivered AI Co-Workers for a large banking client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
-						'Spearheaded the move of legacy systems toward AI-enabled platforms.',
-						'Delivered AI Co-Workers for a large banking client, improving efficiency and cutting several manual admin tasks.'
+						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
 					]
 				}
 			}
@@ -91,16 +91,16 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
+						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Contributed to FrogBox Play, where AI cuts cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
-						'Optimised video streaming for a large user base.',
-						'FrogBox Play has over 10,000 downloads on Google Play.'
+						'Optimised video streaming for a large user base.'
 					],
 					app: [
+						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Engineered the FrogBox Play mobile app for iOS and Android with React Native and Reanimated gestures.',
 						'Optimised video streaming for a large number of users and network requests.',
-						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services.',
-						'FrogBox Play has over 10,000 downloads on Google Play.'
+						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services.'
 					]
 				}
 			}
@@ -115,11 +115,11 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
+					metric('customers or downloads supported, test coverage, release speed'),
 					'Maintained and improved a large, established TypeScript codebase, meeting client needs consistently.',
 					'Updated the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Applied CI/CD and Playwright automated tests to protect reliability and quality.',
-					'Led code reviews and mentored junior developers, lifting team performance and code health.',
-					metric('customers or downloads supported, test coverage, release speed')
+					'Led code reviews and mentored junior developers, lifting team performance and code health.'
 				])
 			}
 		]
@@ -134,28 +134,28 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'contract',
 				note: 'Contract, concurrent with Tiny Technologies and FrogCo',
 				bullets: both([
+					`${TODO_PREFIX}: add one outcome from the consultancy; no details are recorded in the repo or meeting notes.`,
 					'Advised on strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
-					'Mentored engineers and aligned engineering with stakeholders.',
-					`${TODO_PREFIX}: add one outcome from the consultancy; no details are recorded in the repo or meeting notes.`
+					'Mentored engineers and aligned engineering with stakeholders.'
 				])
 			},
 			{
 				type: 'full-time',
 				bullets: {
 					ai: [
+						metric('documents processed, extraction accuracy, customers served'),
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.',
-						metric('documents processed, extraction accuracy, customers served')
+						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					],
 					app: [
+						metric('users, delivery speed, systems shipped'),
 						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.',
-						metric('users, delivery speed, systems shipped')
+						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					]
 				}
 			}
@@ -170,10 +170,10 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'part-time',
 				bullets: both([
+					'Helped students better understand the subject matter and improve their class assignments.',
 					'Mentored students through a regular meeting schedule I set up with each of them.',
 					'Adapted my teaching to suit each student’s abilities and needs.',
-					'Communicated clearly and patiently, building trust with students.',
-					'Helped students better understand the subject matter and improve their class assignments.'
+					'Communicated clearly and patiently, building trust with students.'
 				])
 			}
 		]
