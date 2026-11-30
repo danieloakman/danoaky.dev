@@ -62,7 +62,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						'Delivered AI Co-Workers for a large banking client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
@@ -70,7 +70,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Delivered AI Co-Workers for a large banking client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
@@ -286,7 +286,8 @@ const PROJECT_COPY: Record<string, ProjectCopy> = {
 	'Polyphasic Sleep Manager': {
 		summary:
 			'An iOS app that helps people follow a polyphasic sleep schedule by finding nap slots in their phone calendar.',
-		impact: 'Free on the App Store, and collects no user data.'
+		impact:
+			'Built and published end to end on the App Store; free to use and collects no user data.'
 	},
 	'Lens of Brown Photography': {
 		summary:
