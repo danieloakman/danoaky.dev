@@ -4,6 +4,7 @@ import {
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
+	TUTORING,
 	jobsFor,
 	projectsFor,
 	skillTiersFor
@@ -201,6 +202,13 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 				]
 			})
 		),
+		bodyParagraph({
+			spacing: { before: 60, after: 40 },
+			children: [
+				new TextRun({ text: TUTORING.title, bold: true, size: 20 }),
+				new TextRun({ text: ` — ${TUTORING.content}`, size: 20 })
+			]
+		}),
 		heading('Working with people'),
 		...ABOUT_ME.flatMap(({ title, content }) => [
 			subHeading(title),

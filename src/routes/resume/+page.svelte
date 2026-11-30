@@ -3,6 +3,7 @@
 	import {
 		ABOUT_ME,
 		SUMMARY,
+		TUTORING,
 		jobsFor,
 		projectsFor,
 		skillTiersFor
@@ -136,6 +137,7 @@
 					content: `${award}${end ? ` - ${end.getFullYear()}` : ''}`
 				})}
 			{/each}
+			{@render subSection(TUTORING)}
 		</div>
 
 		<div class="col gap-2">
