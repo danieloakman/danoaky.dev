@@ -276,24 +276,22 @@ export interface ProjectCopy {
 	impact: string;
 }
 
-const impactTodo = `${TODO_PREFIX}: add real-world usage, downloads or the problem it solved.`;
-
 /** Coach feedback: favour projects with broad appeal over highly technical ones. */
 const PROJECT_COPY: Record<string, ProjectCopy> = {
 	'Extractly - Validate': {
 		summary:
 			'A tool that reads annual financial statements for auditors, pulls out the figures, checks them for consistency and delivers a report in a web app.',
-		impact: impactTodo
+		impact: 'Used by auditors at a major bank to save time checking financial statements.'
 	},
 	'Polyphasic Sleep Manager': {
 		summary:
 			'An iOS app that helps people follow a polyphasic sleep schedule by finding nap slots in their phone calendar.',
-		impact: impactTodo
+		impact: 'Free on the App Store, and collects no user data.'
 	},
 	'Lens of Brown Photography': {
 		summary:
 			'The website for my photography business, built from scratch. It scores 100 on Google Lighthouse.',
-		impact: impactTodo
+		impact: 'Used to showcase my work and take enquiries from clients across Greater Sydney.'
 	},
 	'FrogBox Play': {
 		summary:
