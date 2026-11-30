@@ -378,7 +378,8 @@ export const EXPERIENCE: Experience[] = [
 		roles: [
 			{
 				title: 'Senior Software Engineer',
-				start: new Date('2025-09-01')
+				start: new Date('2025-09-01'),
+				end: new Date('2026-11-30')
 			}
 		],
 		type: 'full-time',
