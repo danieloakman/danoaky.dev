@@ -2,7 +2,6 @@
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
 		ABOUT_ME,
-		EDUCATION_TODO,
 		EXIT_STATEMENT,
 		SUMMARY,
 		jobsFor,
@@ -138,9 +137,6 @@
 					content: `${award}${end ? ` - ${end.getFullYear()}` : ''}`
 				})}
 			{/each}
-			<p class="leading-normal">
-				{EDUCATION_TODO}
-			</p>
 		</div>
 
 		<div class="col gap-2">

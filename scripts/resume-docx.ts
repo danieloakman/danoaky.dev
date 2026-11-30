@@ -1,7 +1,6 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
 	ABOUT_ME,
-	EDUCATION_TODO,
 	EXIT_STATEMENT,
 	type ResumeJobView,
 	type ResumeVariant,
@@ -203,7 +202,6 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 				]
 			})
 		),
-		bodyParagraph({ children: [new TextRun({ text: EDUCATION_TODO, size: 20 })] }),
 		heading('Working with people'),
 		...ABOUT_ME.flatMap(({ title, content }) => [
 			subHeading(title),
