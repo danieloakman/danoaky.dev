@@ -1,7 +1,6 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
 	ABOUT_ME,
-	EXIT_STATEMENT,
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
@@ -207,10 +206,6 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			subHeading(title),
 			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
 		]),
-		heading('Next step'),
-		bodyParagraph({
-			children: [new TextRun({ text: EXIT_STATEMENT, size: 20 })]
-		}),
 		new Paragraph({
 			alignment: AlignmentType.RIGHT,
 			spacing: { before: 320 },

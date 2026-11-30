@@ -2,7 +2,6 @@
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
 		ABOUT_ME,
-		EXIT_STATEMENT,
 		SUMMARY,
 		jobsFor,
 		projectsFor,
@@ -144,11 +143,6 @@
 			{#each ABOUT_ME as { title, content } (title)}
 				{@render subSection({ title, content })}
 			{/each}
-		</div>
-
-		<div class="col gap-2">
-			<h2>Next step</h2>
-			<p class="leading-normal">{EXIT_STATEMENT}</p>
 		</div>
 
 		<footer class="absolute right-1 bottom-1 text-[11px]">

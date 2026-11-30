@@ -333,6 +333,3 @@ export const projectsFor = (variant: ResumeVariant): ProjectView[] =>
 		if (!project || !copy) throw new Error(`Unknown project "${name}"`);
 		return { name, madeAt: project.madeAt, url: project.url, ...copy };
 	});
-
-/** Follows the Prima Careers exit statement guide: context, normalisation, value, forward focus. */
-export const EXIT_STATEMENT = `Following a company restructure at Future Secure AI that included widespread redundancies, my role was one of those affected. I valued the collaboration within the team and I am proud of the AI assistants and workflows we delivered together. I am now focused on senior software engineering roles where I can apply those skills at ${TODO_PREFIX}: name the target company and one specific project or goal that attracts you.`;
