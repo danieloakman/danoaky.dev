@@ -51,8 +51,6 @@ export interface ResumeJobView {
 	stints: { roles: ResumeRole[]; bullets: string[] }[];
 }
 
-const metric = (what: string) => `${TODO_PREFIX}: add a metric (${what}).`;
-
 export const RESUME_JOBS: ResumeJob[] = [
 	{
 		company: 'Future Secure AI',
@@ -151,7 +149,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					],
 					app: [
-						metric('users, delivery speed, systems shipped'),
+						'Shipped 50+ services delivering robust, complex document-parsing solutions.',
 						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
@@ -300,12 +298,13 @@ const PROJECT_COPY: Record<string, ProjectCopy> = {
 	'FrogBox Play': {
 		summary:
 			'A mobile app for watching cricket highlights, with clips cut by AI from livestreams across the UK and Australia.',
-		impact: impactTodo
+		impact: 'Over 10,000 downloads on Google Play and a 4.6 rating on the App Store.'
 	},
 	'Update TinyMCE Integrations for v7': {
 		summary:
 			'Brought the React, Angular, Vue and Svelte versions of the TinyMCE text editor up to the latest release.',
-		impact: impactTodo
+		impact:
+			'The React, Vue and Angular integrations see 3.4M+, 780K+ and 620K+ monthly npm downloads.'
 	}
 };
 
