@@ -251,7 +251,7 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	{
 		title: 'Team player and mentor',
 		content:
-			'Worked in teams of two to ten people, led developers as Team Lead, and mentored juniors at Tiny Technologies.'
+			'Worked in teams of two to ten people, led developers as Team Lead, and mentored juniors at Tiny Technologies and Auxilis.'
 	},
 	{
 		title: 'Clear communicator',
