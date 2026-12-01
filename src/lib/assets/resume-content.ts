@@ -238,7 +238,7 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	{
 		title: 'Team player and mentor',
 		content:
-			'Collaborative team player who enjoys growing others, having mentored juniors at Tiny Technologies and Auxilis.'
+			'Collaborative team player who has mentored junior developers at Tiny Technologies and Auxilis.'
 	},
 	{
 		title: 'Clear communicator',
@@ -248,7 +248,7 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	{
 		title: 'Adaptable and growing',
 		content:
-			'Adapts well across startup and remote settings, and keeps learning new tools, from web and mobile to production AI.'
+			'Has worked in startup and remote settings, and has moved from web and mobile work into production AI.'
 	},
 	{
 		title: 'Community-minded',
