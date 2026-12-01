@@ -79,10 +79,11 @@ function experienceParagraphs(items: ResumeJobView[]) {
 		paragraphs.push(
 			bodyParagraph({
 				spacing: { before: 160, after: 20 },
+				tabStops: [{ type: TabStopType.RIGHT, position: RIGHT_TAB }],
 				keepNext: true,
 				children: [
 					linkRun(company, url),
-					new TextRun({ text: `  ${location}`, color: MUTED, size: 20 })
+					new TextRun({ text: `\t${location}`, color: MUTED, size: 20 })
 				]
 			}),
 			bodyParagraph({
@@ -164,6 +165,11 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 		]),
 		heading('Experience'),
 		...experienceParagraphs(jobsFor(variant)),
+		heading('Working with people'),
+		...ABOUT_ME.flatMap(({ title, content }) => [
+			subHeading(title),
+			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
+		]),
 		heading('Selected Projects'),
 		bodyParagraph({
 			children: RESUME_META.links.flatMap(({ label, url }, i) => [
@@ -196,7 +202,8 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 				children: [
 					new TextRun({ text: institution, bold: true, size: 20 }),
 					new TextRun({
-						text: ` — ${award}${end ? ` - ${end.getFullYear()}` : ''}`,
+						text: `${award}${end ? ` - ${end.getFullYear()}` : ''}`,
+						break: 1,
 						size: 20
 					})
 				]
@@ -206,14 +213,9 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			spacing: { before: 60, after: 40 },
 			children: [
 				new TextRun({ text: TUTORING.title, bold: true, size: 20 }),
-				new TextRun({ text: ` — ${TUTORING.content}`, size: 20 })
+				new TextRun({ text: TUTORING.content, size: 20, break: 1 })
 			]
 		}),
-		heading('Working with people'),
-		...ABOUT_ME.flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
 		new Paragraph({
 			alignment: AlignmentType.RIGHT,
 			spacing: { before: 320 },
@@ -228,7 +230,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 
 	return new Document({
 		creator: RESUME_META.name,
-		title: `${RESUME_META.name} — Resume`,
+		title: `${RESUME_META.name} - Resume`,
 		description: SUMMARY[variant],
 		styles: {
 			default: {

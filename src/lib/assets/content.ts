@@ -8,7 +8,7 @@ export const RESUME_META: ResumeMeta = {
 	summary:
 		'Senior Software Engineer focused on production AI systems (LLM assistants, agentic workflows, and RAG), alongside performant, scalable web and mobile experiences.',
 	email: 'doakman94@gmail.com',
-	phone: '0411032732',
+	phone: '0411 032 732',
 	phoneHref: 'tel:0411032732',
 	links: [
 		{ label: 'danoaky.dev', url: 'https://danoaky.dev' },

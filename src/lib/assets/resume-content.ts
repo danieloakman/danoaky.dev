@@ -5,7 +5,6 @@ import { EXPERIENCE, PROJECTS, SKILLS } from './content';
 /**
  * Resume copy shared by the PDF page and the Word export.
  * Facts come from content.ts, git history and the Prima Careers review/meeting.
- * Anything still missing is a visible `TODO(daniel)` placeholder.
  */
 
 /** `ai` leads with production AI work, `app` leads with web and mobile app work. */
@@ -14,8 +13,6 @@ export type ResumeVariant = (typeof RESUME_VARIANTS)[number];
 
 export const parseVariant = (value: string | null | undefined): ResumeVariant =>
 	RESUME_VARIANTS.find((v) => v === value) ?? 'ai';
-
-export const TODO_PREFIX = 'TODO(daniel)';
 
 type PerVariant<T> = Record<ResumeVariant, T>;
 const both = <T>(value: T): PerVariant<T> => ({ ai: value, app: value });
@@ -62,19 +59,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): efficiency/time saved by the AI Co-Workers (hours per week or % faster) and scale (users, concurrent users)
 						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
-						// TODO(daniel): RAG retrieval accuracy improvement (before/after %) and latency
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
-						// TODO(daniel): guardrail reliability effect (e.g. % fewer bad outputs)
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
-						// TODO(daniel): Textract document volume (documents per day/month) and cost/efficiency effect
-						'Integrated document AI (AWS Textract) into scalable, dependable pipelines.',
+						'Engineered scalable, dependable document AI pipelines on AWS Textract.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						// TODO(daniel): efficiency/time saved by the AI Co-Workers (hours per week or % faster) and scale (users, concurrent users)
 						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
@@ -94,18 +86,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): source for 4.6 App Store rating
 						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
-						'Contributed to FrogBox Play, where AI cuts cricket clips from livestreams across the UK and Australia.',
+						'Built AI features for FrogBox Play that cut cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
-						// TODO(daniel): FrogCo scale (concurrent viewers, requests) and streaming latency/cost improvement
 						'Optimised video streaming for a large user base, building the performance and scale grounding now applied to production AI.'
 					],
 					app: [
-						// TODO(daniel): source for 4.6 App Store rating
 						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Engineered the FrogBox Play mobile app for iOS and Android with React Native and Reanimated gestures.',
-						// TODO(daniel): FrogCo scale (concurrent viewers, requests), streaming latency/cost, release frequency
 						'Optimised video streaming for a large number of users and network requests, building the performance and scale grounding now applied to production AI.',
 						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services, the automation mindset now applied to AI workflows.'
 					]
@@ -122,9 +110,9 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
-					'Worked on TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
-					'Maintained and improved a large, established TypeScript codebase, meeting client needs consistently.',
-					'Updated the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
+					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
+					'Improved a large, established TypeScript codebase for clients.',
+					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
 					'Led code reviews and mentored junior developers, lifting team performance and code health.'
 				])
@@ -141,9 +129,8 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'contract',
 				note: 'Contract, concurrent with Tiny Technologies and FrogCo',
 				bullets: both([
-					// TODO(daniel): Auxilis scale (documents/month, clients) and deployment frequency
 					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.',
-					'Advised on strategic direction and roadmaps for existing projects.',
+					'Shaped strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
 					'Mentored engineers and aligned engineering with stakeholders.'
 				])
@@ -152,16 +139,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): Auxilis processing throughput/latency/cost and deployment frequency
-						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity.',
+						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.',
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
 						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					],
 					app: [
-						// TODO(daniel): Auxilis deployment frequency and processing throughput/cost
-						'Shipped 50+ services delivering robust, complex document-parsing solutions.',
+						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.',
 						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
@@ -253,21 +238,22 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	{
 		title: 'Team player and mentor',
 		content:
-			'Worked in teams of two to ten people, led developers as Team Lead, and mentored juniors at Tiny Technologies and Auxilis.'
+			'Collaborative team player who has mentored junior developers at Tiny Technologies and Auxilis.'
 	},
 	{
 		title: 'Clear communicator',
 		content:
-			'Presented complex projects to stakeholders and remote teams, and tutored university students.'
+			'Communicates complex technical work clearly to both executives and university students.'
 	},
 	{
 		title: 'Adaptable and growing',
-		content: 'Progressed from Trainee to Team Lead, and worked across startup and remote teams.'
+		content:
+			'Has worked in startup and remote settings, and has moved from web and mobile work into production AI.'
 	},
 	{
 		title: 'Community-minded',
 		content:
-			'Active WIRES wildlife volunteer, including wildlife transport and wombat pre-release programs.'
+			'Volunteers with WIRES, transporting wildlife and supporting wombat pre-release programs.'
 	}
 ];
 
@@ -278,7 +264,6 @@ export interface ProjectCopy {
 	impact: string;
 }
 
-// TODO(daniel): ags-desktop-shell and ai-quiz are not on the resume; if added, give each a one-line real-world usage note (stars, users). None is derivable from the repo data.
 /** Coach feedback: favour projects with broad appeal over highly technical ones. */
 const PROJECT_COPY: Record<string, ProjectCopy> = {
 	'Extractly - Validate': {
@@ -298,15 +283,13 @@ const PROJECT_COPY: Record<string, ProjectCopy> = {
 		impact: 'Used to showcase my work and take enquiries from clients across Greater Sydney.'
 	},
 	'FrogBox Play': {
-		summary:
-			'A mobile app for watching cricket highlights, with clips cut by AI from livestreams across the UK and Australia.',
-		impact: 'Over 10,000 downloads on Google Play and a 4.6 rating on the App Store.'
+		summary: 'A mobile app for watching cricket highlights, on iOS and Android.',
+		impact: 'Available on Google Play and the App Store.'
 	},
 	'Update TinyMCE Integrations for v7': {
 		summary:
-			'Brought the React, Angular, Vue and Svelte versions of the TinyMCE text editor up to the latest release.',
-		impact:
-			'The React, Vue and Angular integrations see 3.4M+, 780K+ and 620K+ monthly npm downloads.'
+			'Integrations that connect the TinyMCE text editor to React, Angular, Vue and Svelte apps.',
+		impact: 'Published to npm as separate React, Angular, Vue and Svelte packages.'
 	}
 };
 
