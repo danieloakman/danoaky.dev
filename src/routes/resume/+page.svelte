@@ -39,7 +39,7 @@
 		<h3 class="flex flex-wrap items-baseline gap-x-2 text-[13px]">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 			<a href={url}><b class="font-semibold">{company}</b></a>
-			<span class="text-[11px] opacity-60">{location}</span>
+			<span class="ml-auto text-[11px] whitespace-nowrap opacity-60">{location}</span>
 		</h3>
 		<p class="leading-snug italic opacity-80">{about}</p>
 		{#each stints as { roles, bullets } (roles[0]?.title)}

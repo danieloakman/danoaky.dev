@@ -63,7 +63,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
-						'Engineered document AI pipelines on AWS Textract that are scalable and dependable.',
+						'Engineered scalable, dependable document AI pipelines on AWS Textract.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
@@ -111,7 +111,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: both([
 					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
-					'Improved a large, established TypeScript codebase, meeting client needs consistently.',
+					'Improved a large, established TypeScript codebase for clients.',
 					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
 					'Led code reviews and mentored junior developers, lifting team performance and code health.'
@@ -238,21 +238,22 @@ export const ABOUT_ME: { title: string; content: string }[] = [
 	{
 		title: 'Team player and mentor',
 		content:
-			'Worked in teams of two to ten people, led developers as Team Lead, and mentored juniors at Tiny Technologies and Auxilis.'
+			'Collaborative team player who enjoys growing others, having mentored juniors at Tiny Technologies and Auxilis.'
 	},
 	{
 		title: 'Clear communicator',
 		content:
-			'Presented complex projects to stakeholders and remote teams, and tutored university students.'
+			'Communicates complex technical work clearly to both executives and university students.'
 	},
 	{
 		title: 'Adaptable and growing',
-		content: 'Progressed from Trainee to Team Lead, and worked across startup and remote teams.'
+		content:
+			'Adapts well across startup and remote settings, and keeps learning new tools, from web and mobile to production AI.'
 	},
 	{
 		title: 'Community-minded',
 		content:
-			'Active WIRES wildlife volunteer, including wildlife transport and wombat pre-release programs.'
+			'Volunteers with WIRES, transporting wildlife and supporting wombat pre-release programs.'
 	}
 ];
 
@@ -282,15 +283,13 @@ const PROJECT_COPY: Record<string, ProjectCopy> = {
 		impact: 'Used to showcase my work and take enquiries from clients across Greater Sydney.'
 	},
 	'FrogBox Play': {
-		summary:
-			'A mobile app for watching cricket highlights, with clips cut by AI from livestreams across the UK and Australia.',
-		impact: 'Over 10,000 downloads on Google Play and a 4.6 rating on the App Store.'
+		summary: 'A mobile app for watching cricket highlights, on iOS and Android.',
+		impact: 'Available on Google Play and the App Store.'
 	},
 	'Update TinyMCE Integrations for v7': {
 		summary:
-			'Brought the React, Angular, Vue and Svelte versions of the TinyMCE text editor up to the latest release.',
-		impact:
-			'The React, Vue and Angular integrations see 3.4M+, 780K+ and 620K+ monthly npm downloads.'
+			'Integrations that connect the TinyMCE text editor to React, Angular, Vue and Svelte apps.',
+		impact: 'Published to npm as separate React, Angular, Vue and Svelte packages.'
 	}
 };
 
