@@ -5,7 +5,6 @@ import { EXPERIENCE, PROJECTS, SKILLS } from './content';
 /**
  * Resume copy shared by the PDF page and the Word export.
  * Facts come from content.ts, git history and the Prima Careers review/meeting.
- * Anything still missing is a visible `TODO(daniel)` placeholder.
  */
 
 /** `ai` leads with production AI work, `app` leads with web and mobile app work. */
@@ -14,8 +13,6 @@ export type ResumeVariant = (typeof RESUME_VARIANTS)[number];
 
 export const parseVariant = (value: string | null | undefined): ResumeVariant =>
 	RESUME_VARIANTS.find((v) => v === value) ?? 'ai';
-
-export const TODO_PREFIX = 'TODO(daniel)';
 
 type PerVariant<T> = Record<ResumeVariant, T>;
 const both = <T>(value: T): PerVariant<T> => ({ ai: value, app: value });
@@ -62,19 +59,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): efficiency/time saved by the AI Co-Workers (hours per week or % faster) and scale (users, concurrent users)
 						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
-						// TODO(daniel): RAG retrieval accuracy improvement (before/after %) and latency
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
-						// TODO(daniel): guardrail reliability effect (e.g. % fewer bad outputs)
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
-						// TODO(daniel): Textract document volume (documents per day/month) and cost/efficiency effect
 						'Engineered document AI pipelines on AWS Textract that are scalable and dependable.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						// TODO(daniel): efficiency/time saved by the AI Co-Workers (hours per week or % faster) and scale (users, concurrent users)
 						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
@@ -94,18 +86,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): source for 4.6 App Store rating
 						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Built AI features for FrogBox Play that cut cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
-						// TODO(daniel): FrogCo scale (concurrent viewers, requests) and streaming latency/cost improvement
 						'Optimised video streaming for a large user base, building the performance and scale grounding now applied to production AI.'
 					],
 					app: [
-						// TODO(daniel): source for 4.6 App Store rating
 						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Engineered the FrogBox Play mobile app for iOS and Android with React Native and Reanimated gestures.',
-						// TODO(daniel): FrogCo scale (concurrent viewers, requests), streaming latency/cost, release frequency
 						'Optimised video streaming for a large number of users and network requests, building the performance and scale grounding now applied to production AI.',
 						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services, the automation mindset now applied to AI workflows.'
 					]
@@ -141,7 +129,6 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'contract',
 				note: 'Contract, concurrent with Tiny Technologies and FrogCo',
 				bullets: both([
-					// TODO(daniel): Auxilis scale (documents/month, clients) and deployment frequency
 					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.',
 					'Shaped strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
@@ -152,16 +139,14 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						// TODO(daniel): Auxilis processing throughput/latency/cost and deployment frequency
-						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity.',
+						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.',
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
 						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					],
 					app: [
-						// TODO(daniel): Auxilis deployment frequency and processing throughput/cost
-						'Shipped 50+ services delivering robust, complex document-parsing solutions.',
+						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.',
 						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
@@ -278,7 +263,6 @@ export interface ProjectCopy {
 	impact: string;
 }
 
-// TODO(daniel): ags-desktop-shell and ai-quiz are not on the resume; if added, give each a one-line real-world usage note (stars, users). None is derivable from the repo data.
 /** Coach feedback: favour projects with broad appeal over highly technical ones. */
 const PROJECT_COPY: Record<string, ProjectCopy> = {
 	'Extractly - Validate': {
