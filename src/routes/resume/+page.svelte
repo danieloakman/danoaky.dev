@@ -64,8 +64,6 @@
 
 <div class="resume" data-variant={variant}>
 	<section class="page col">
-		<p class="page-label">{RESUME_META.name} - page 1</p>
-
 		<header class="col gap-2">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 			<a href={RESUME_META.siteUrl} class="anchor"><h1>{RESUME_META.name}</h1></a>
@@ -98,18 +96,21 @@
 	</section>
 
 	<section class="page col">
-		<p class="page-label">{RESUME_META.name} - page 2</p>
-
 		<div class="col gap-2">
 			{#each jobs.slice(PAGE_1_JOBS) as view (view.company)}
 				{@render job(view)}
 			{/each}
 		</div>
+
+		<div class="col gap-2">
+			<h2>Working with people</h2>
+			{#each ABOUT_ME as { title, content } (title)}
+				{@render subSection({ title, content })}
+			{/each}
+		</div>
 	</section>
 
 	<section class="page col">
-		<p class="page-label">{RESUME_META.name} - page 3</p>
-
 		<div class="col gap-2">
 			<h2>Selected Projects</h2>
 			<p class="contact">
@@ -140,13 +141,6 @@
 			{@render subSection(TUTORING)}
 		</div>
 
-		<div class="col gap-2">
-			<h2>Working with people</h2>
-			{#each ABOUT_ME as { title, content } (title)}
-				{@render subSection({ title, content })}
-			{/each}
-		</div>
-
 		<footer class="absolute right-1 bottom-1 text-[11px]">
 			<a
 				class="link"
@@ -174,10 +168,6 @@
 
 	.col {
 		@apply flex flex-col gap-3.5;
-	}
-
-	.page-label {
-		@apply text-primary-300/70 -mb-2 text-[11px] tracking-wide;
 	}
 
 	h1 {

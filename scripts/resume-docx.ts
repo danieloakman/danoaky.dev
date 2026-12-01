@@ -164,6 +164,11 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 		]),
 		heading('Experience'),
 		...experienceParagraphs(jobsFor(variant)),
+		heading('Working with people'),
+		...ABOUT_ME.flatMap(({ title, content }) => [
+			subHeading(title),
+			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
+		]),
 		heading('Selected Projects'),
 		bodyParagraph({
 			children: RESUME_META.links.flatMap(({ label, url }, i) => [
@@ -209,11 +214,6 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 				new TextRun({ text: ` — ${TUTORING.content}`, size: 20 })
 			]
 		}),
-		heading('Working with people'),
-		...ABOUT_ME.flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
 		new Paragraph({
 			alignment: AlignmentType.RIGHT,
 			spacing: { before: 320 },
