@@ -1,7 +1,6 @@
-import { pick } from 'moderndash';
-
 import type { Education, Experience, Project, ResumeMeta, Skill } from '../types';
 import { calcYears } from '../utils/dates';
+import { pick } from 'moderndash';
 
 export const RESUME_META: ResumeMeta = {
 	name: 'Daniel Brown',
@@ -379,7 +378,8 @@ export const EXPERIENCE: Experience[] = [
 		roles: [
 			{
 				title: 'Senior Software Engineer',
-				start: new Date('2025-09-01')
+				start: new Date('2025-09-01'),
+				end: new Date('2026-11-30')
 			}
 		],
 		type: 'full-time',

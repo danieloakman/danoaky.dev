@@ -7,6 +7,10 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit(), devtoolsJson(), enhancedImages()],
+	server: {
+		host: true,
+		allowedHosts: ['mara', ...(process.env.HOST ? [process.env.HOST] : [])]
+	},
 	test: {
 		projects: [
 			{
