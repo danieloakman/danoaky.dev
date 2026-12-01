@@ -70,7 +70,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						// TODO(daniel): guardrail reliability effect (e.g. % fewer bad outputs)
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
 						// TODO(daniel): Textract document volume (documents per day/month) and cost/efficiency effect
-						'Integrated document AI (AWS Textract) into scalable, dependable pipelines.',
+						'Engineered document AI pipelines on AWS Textract that are scalable and dependable.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
@@ -96,7 +96,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 					ai: [
 						// TODO(daniel): source for 4.6 App Store rating
 						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
-						'Contributed to FrogBox Play, where AI cuts cricket clips from livestreams across the UK and Australia.',
+						'Built AI features for FrogBox Play that cut cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
 						// TODO(daniel): FrogCo scale (concurrent viewers, requests) and streaming latency/cost improvement
 						'Optimised video streaming for a large user base, building the performance and scale grounding now applied to production AI.'
@@ -122,9 +122,9 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
-					'Worked on TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
-					'Maintained and improved a large, established TypeScript codebase, meeting client needs consistently.',
-					'Updated the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
+					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
+					'Improved a large, established TypeScript codebase, meeting client needs consistently.',
+					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
 					'Led code reviews and mentored junior developers, lifting team performance and code health.'
 				])
@@ -143,7 +143,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				bullets: both([
 					// TODO(daniel): Auxilis scale (documents/month, clients) and deployment frequency
 					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.',
-					'Advised on strategic direction and roadmaps for existing projects.',
+					'Shaped strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
 					'Mentored engineers and aligned engineering with stakeholders.'
 				])
