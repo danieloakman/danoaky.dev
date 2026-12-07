@@ -39,7 +39,7 @@ describe('resume content', () => {
 			'Core Stack',
 			'AI & Data',
 			'Cloud & Infrastructure',
-			'Familiar'
+			'Other Applications'
 		]);
 	});
 

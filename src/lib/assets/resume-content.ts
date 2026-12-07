@@ -22,6 +22,8 @@ interface Stint {
 	type: Experience['type'];
 	/** Shown beside the roles, e.g. to flag a contract or concurrent work. */
 	note?: string;
+	/** Headline result for the role, grounded in existing facts. Shown first. */
+	achievement: PerVariant<string>;
 	bullets: PerVariant<string[]>;
 }
 
@@ -45,7 +47,7 @@ export interface ResumeJobView {
 	location: string;
 	about: string;
 	/** Newest first, so multi-role progressions stay grouped under one company. */
-	stints: { roles: ResumeRole[]; bullets: string[] }[];
+	stints: { roles: ResumeRole[]; achievement: string; bullets: string[] }[];
 }
 
 export const RESUME_JOBS: ResumeJob[] = [
@@ -57,9 +59,11 @@ export const RESUME_JOBS: ResumeJob[] = [
 		stints: [
 			{
 				type: 'full-time',
+				achievement: both(
+					'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.'
+				),
 				bullets: {
 					ai: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
@@ -67,7 +71,6 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
@@ -84,15 +87,16 @@ export const RESUME_JOBS: ResumeJob[] = [
 		stints: [
 			{
 				type: 'full-time',
+				achievement: both(
+					'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.'
+				),
 				bullets: {
 					ai: [
-						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Built AI features for FrogBox Play that cut cricket clips from livestreams across the UK and Australia.',
 						'Engineered PlayAI, a Next.js app for targeted email campaigns with LLM and AI-generated video content.',
 						'Optimised video streaming for a large user base, building the performance and scale grounding now applied to production AI.'
 					],
 					app: [
-						'FrogBox Play has over 10,000 downloads on Google Play and a 4.6 rating on the App Store.',
 						'Engineered the FrogBox Play mobile app for iOS and Android with React Native and Reanimated gestures.',
 						'Optimised video streaming for a large number of users and network requests, building the performance and scale grounding now applied to production AI.',
 						'Delivered Next.js server-rendered web apps, including PlayAI, containerised with Docker; automated mobile builds and releases with mobile CI services, the automation mindset now applied to AI workflows.'
@@ -109,10 +113,12 @@ export const RESUME_JOBS: ResumeJob[] = [
 		stints: [
 			{
 				type: 'full-time',
+				achievement: both(
+					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.'
+				),
 				bullets: both([
 					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
 					'Improved a large, established TypeScript codebase for clients.',
-					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
 					'Led code reviews and mentored junior developers, lifting team performance and code health.'
 				])
@@ -128,8 +134,10 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'contract',
 				note: 'Contract, concurrent with Tiny Technologies and FrogCo',
+				achievement: both(
+					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.'
+				),
 				bullets: both([
-					'Raised the accuracy of automatic document labelling and categorisation from 50% to 90% by tuning and improving the AI training data.',
 					'Shaped strategic direction and roadmaps for existing projects.',
 					'Guided design-pattern decisions to improve efficiency, readability and maintainability.',
 					'Mentored engineers and aligned engineering with stakeholders.'
@@ -137,16 +145,20 @@ export const RESUME_JOBS: ResumeJob[] = [
 			},
 			{
 				type: 'full-time',
+				achievement: {
+					ai: 'Progressed from Trainee to Team Lead, architecting the document parser that still powers Validate.',
+					app: 'Progressed from Trainee to Team Lead, shipping 50+ services for robust, complex document parsing.'
+				},
 				bullets: {
 					ai: [
 						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.',
-						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
+						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
 						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
 					],
 					app: [
-						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.',
+						'Built document-parsing solutions on horizontally scaling AWS infrastructure.',
 						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
 						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
 						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
@@ -185,14 +197,15 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 					...role,
 					note: i === 0 ? stint.note : undefined
 				})),
+				achievement: stint.achievement[variant],
 				bullets: stint.bullets[variant]
 			}))
 		};
 	});
 
 export const SUMMARY: PerVariant<string> = {
-	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering.',
-	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI.'
+	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Collaborative mentor and clear communicator, from executives to university students, at home in startup and remote teams. Volunteers with WIRES.',
+	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Collaborative mentor and clear communicator, from executives to university students, at home in startup and remote teams. Volunteers with WIRES.'
 };
 
 type SkillKey = keyof typeof SKILLS;
@@ -208,7 +221,7 @@ const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 			title: 'Cloud & Infrastructure',
 			skills: ['aws', 'awsLambda', 'serverless', 'docker', 'ciCd', 'microservices']
 		},
-		{ title: 'Familiar', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
+		{ title: 'Other Applications', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
 	],
 	app: [
 		{
@@ -223,7 +236,10 @@ const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 			title: 'Cloud & Infrastructure',
 			skills: ['aws', 'serverless', 'docker', 'ciCd', 'playwright']
 		},
-		{ title: 'Familiar', skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust'] }
+		{
+			title: 'Other Applications',
+			skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust']
+		}
 	]
 };
 
@@ -232,30 +248,6 @@ export const skillTiersFor = (variant: ResumeVariant) =>
 		title,
 		content: skills.map((key) => SKILLS[key].name).join(', ')
 	}));
-
-/** Soft-skill highlights, each backed by existing job, meeting and volunteering facts. */
-export const ABOUT_ME: { title: string; content: string }[] = [
-	{
-		title: 'Team player and mentor',
-		content:
-			'Collaborative team player who has mentored junior developers at Tiny Technologies and Auxilis.'
-	},
-	{
-		title: 'Clear communicator',
-		content:
-			'Communicates complex technical work clearly to both executives and university students.'
-	},
-	{
-		title: 'Adaptable and growing',
-		content:
-			'Has worked in startup and remote settings, and has moved from web and mobile work into production AI.'
-	},
-	{
-		title: 'Community-minded',
-		content:
-			'Volunteers with WIRES, transporting wildlife and supporting wombat pre-release programs.'
-	}
-];
 
 export interface ProjectCopy {
 	/** Plain-language description for a general audience. */

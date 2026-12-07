@@ -1,6 +1,5 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
-	ABOUT_ME,
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
@@ -62,13 +61,6 @@ function bullet(text: string) {
 	});
 }
 
-function subHeading(text: string) {
-	return bodyParagraph({
-		spacing: { before: 60, after: 20 },
-		children: [new TextRun({ text, bold: true, size: 20 })]
-	});
-}
-
 /** Right edge of the text area (A4 width 11906 minus 720 margins either side). */
 const RIGHT_TAB = 10466;
 
@@ -92,7 +84,7 @@ function experienceParagraphs(items: ResumeJobView[]) {
 			})
 		);
 
-		for (const { roles, bullets } of stints) {
+		for (const { roles, achievement, bullets } of stints) {
 			for (const { title, start, end, note } of roles) {
 				const dates = formatStartEndDates(start, end);
 				paragraphs.push(
@@ -107,7 +99,17 @@ function experienceParagraphs(items: ResumeJobView[]) {
 					})
 				);
 			}
-			paragraphs.push(...bullets.map(bullet));
+			paragraphs.push(
+				new Paragraph({
+					numbering: { reference: 'bullets', level: 0 },
+					spacing: { after: 40 },
+					children: [
+						new TextRun({ text: 'Achievement: ', bold: true, size: 20 }),
+						new TextRun({ text: achievement, size: 20 })
+					]
+				}),
+				...bullets.map(bullet)
+			);
 		}
 	}
 
@@ -150,33 +152,30 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 				})
 			]
 		}),
-		bodyParagraph({
-			spacing: { after: 80 },
-			children: [new TextRun({ text: SUMMARY[variant], size: 22 })]
-		}),
-		bodyParagraph({
-			spacing: { after: 160 },
-			children: contactChildren
-		}),
-		heading('Skills'),
-		...skillTiersFor(variant).flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
-		heading('Experience'),
-		...experienceParagraphs(jobsFor(variant)),
-		heading('Working with people'),
-		...ABOUT_ME.flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
-		heading('Selected Projects'),
+		bodyParagraph({ children: contactChildren }),
 		bodyParagraph({
 			children: RESUME_META.links.flatMap(({ label, url }, i) => [
 				...(i > 0 ? [new TextRun({ text: ' · ', color: MUTED, size: 20 })] : []),
 				linkRun(label, url)
 			])
 		}),
+		bodyParagraph({
+			spacing: { after: 120 },
+			children: [new TextRun({ text: SUMMARY[variant], size: 22 })]
+		}),
+		heading('Skills'),
+		...skillTiersFor(variant).map(({ title, content }) =>
+			bodyParagraph({
+				spacing: { after: 30 },
+				children: [
+					new TextRun({ text: `${title}: `, bold: true, size: 20 }),
+					new TextRun({ text: content, size: 20 })
+				]
+			})
+		),
+		heading('Experience'),
+		...experienceParagraphs(jobsFor(variant)),
+		heading('Selected Projects'),
 		...selectedProjects.flatMap(({ name, madeAt, summary, impact, url }) => {
 			const title = `${name}${madeAt === 'Personal' ? '' : ` - ${madeAt}`}`;
 			return [
