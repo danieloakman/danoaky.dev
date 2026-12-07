@@ -12,7 +12,8 @@ describe('resume content', () => {
 	it.each(RESUME_VARIANTS)('has copy for every job (%s)', (variant) => {
 		for (const { about, stints } of jobsFor(variant)) {
 			expect(about).not.toBe('');
-			for (const { roles, bullets } of stints) {
+			for (const { roles, achievement, bullets } of stints) {
+				expect(achievement.trim()).not.toBe('');
 				expect(roles.length).toBeGreaterThan(0);
 				expect(bullets.length).toBeGreaterThan(0);
 			}

@@ -50,6 +50,9 @@ export interface ResumeJobView {
 	stints: { roles: ResumeRole[]; achievement: string; bullets: string[] }[];
 }
 
+/** Jobs on PDF page 1; the rest start page 2 (docx breaks the page there too). */
+export const PAGE_1_JOBS = 3;
+
 export const RESUME_JOBS: ResumeJob[] = [
 	{
 		company: 'Future Secure AI',
@@ -60,18 +63,18 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				achievement: both(
-					'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.'
+					'Built production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) that automate business tasks and processes.'
 				),
 				bullets: {
 					ai: [
-						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
 						'Engineered scalable, dependable document AI pipelines on AWS Textract.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
 					]
@@ -117,7 +120,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.'
 				),
 				bullets: both([
-					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
+					'Contributed to TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
 					'Improved a large, established TypeScript codebase for clients.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
 					'Led code reviews and mentored junior developers, lifting team performance and code health.'
@@ -204,8 +207,8 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 	});
 
 export const SUMMARY: PerVariant<string> = {
-	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Collaborative mentor and clear communicator, from executives to university students, at home in startup and remote teams. Volunteers with WIRES.',
-	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Collaborative mentor and clear communicator, from executives to university students, at home in startup and remote teams. Volunteers with WIRES.'
+	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Collaborative mentor (Tiny Technologies, Auxilis) and clear communicator, from executives to university students, at home in startup and remote teams. WIRES wildlife volunteer.',
+	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Collaborative mentor (Tiny Technologies, Auxilis) and clear communicator, from executives to university students, at home in startup and remote teams. WIRES wildlife volunteer.'
 };
 
 type SkillKey = keyof typeof SKILLS;

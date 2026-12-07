@@ -1,5 +1,6 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
+	PAGE_1_JOBS,
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
@@ -67,10 +68,11 @@ const RIGHT_TAB = 10466;
 function experienceParagraphs(items: ResumeJobView[]) {
 	const paragraphs: Paragraph[] = [];
 
-	for (const { company, url, location, about, stints } of items) {
+	for (const [index, { company, url, location, about, stints }] of items.entries()) {
 		paragraphs.push(
 			bodyParagraph({
-				spacing: { before: 160, after: 20 },
+				pageBreakBefore: index === PAGE_1_JOBS,
+				spacing: { before: index === PAGE_1_JOBS ? 0 : 160, after: 20 },
 				tabStops: [{ type: TabStopType.RIGHT, position: RIGHT_TAB }],
 				keepNext: true,
 				children: [
