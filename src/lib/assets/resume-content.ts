@@ -201,7 +201,7 @@ const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 	ai: [
 		{ title: 'Core Stack', skills: ['TS', 'python', 'node', 'react', 'nextJs', 'reactNative'] },
 		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
-		{ title: 'Cloud & Infrastructure', skills: ['aws', 'serverless', 'docker', 'ciCd'] },
+		{ title: 'Cloud & Infrastructure', skills: ['aws', 'serverless', 'docker', 'nix', 'ciCd'] },
 		{ title: 'Other Applications', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
 	],
 	app: [
@@ -212,7 +212,7 @@ const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
 		{
 			title: 'Cloud & Infrastructure',
-			skills: ['aws', 'serverless', 'docker', 'ciCd', 'playwright']
+			skills: ['aws', 'serverless', 'docker', 'nix', 'ciCd', 'playwright']
 		},
 		{
 			title: 'Other Applications',
