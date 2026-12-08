@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
-		PAGE_1_JOBS,
+		ABOUT_ME,
 		SUMMARY,
 		TUTORING,
 		jobsFor,
@@ -17,6 +17,9 @@
 	const variant = $derived(data.variant);
 	const jobs = $derived(jobsFor(variant));
 	const projects = $derived(projectsFor(variant));
+
+	/** Jobs rendered on page 1, the rest flow onto page 2. */
+	const PAGE_1_JOBS = 2;
 </script>
 
 {#snippet subSection({ title, content, href }: { title?: string; content: string; href?: string })}
@@ -39,7 +42,7 @@
 			<span class="ml-auto text-[11px] whitespace-nowrap opacity-60">{location}</span>
 		</h3>
 		<p class="leading-snug italic opacity-80">{about}</p>
-		{#each stints as { roles, achievement, bullets } (roles[0]?.title)}
+		{#each stints as { roles, bullets } (roles[0]?.title)}
 			<div class="flex flex-col">
 				{#each roles as { title, start, end, note } (title)}
 					{@const dates = formatStartEndDates(start, end)}
@@ -51,7 +54,6 @@
 				{/each}
 			</div>
 			<ul class="list-disc pl-4 leading-snug">
-				<li><b>Achievement:</b> {achievement}</li>
 				{#each bullets as item (item)}
 					<li>{item}</li>
 				{/each}
@@ -62,9 +64,10 @@
 
 <div class="resume" data-variant={variant}>
 	<section class="page col">
-		<header class="col gap-1.5">
+		<header class="col gap-2">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 			<a href={RESUME_META.siteUrl} class="anchor"><h1>{RESUME_META.name}</h1></a>
+			<p class="leading-snug">{SUMMARY[variant]}</p>
 			<p class="contact">
 				<a href="mailto:{RESUME_META.email}">{RESUME_META.email}</a>
 				<span aria-hidden="true">·</span>
@@ -75,23 +78,13 @@
 				<span aria-hidden="true">·</span>
 				<span>{RESUME_META.citizenship}</span>
 			</p>
-			<p class="contact">
-				{#each RESUME_META.links as { label, url }, i (url)}
-					{#if i > 0}<span aria-hidden="true">·</span>{/if}
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a class="link" href={url}>{label}</a>
-				{/each}
-			</p>
-			<p class="leading-snug">{SUMMARY[variant]}</p>
 		</header>
 
-		<div class="col gap-1.5">
+		<div class="col gap-2">
 			<h2>Skills</h2>
-			<div class="grid grid-cols-2 gap-x-4 gap-y-1">
-				{#each skillTiersFor(variant) as { title, content } (title)}
-					<p class="leading-snug"><b>{title}:</b> {content}</p>
-				{/each}
-			</div>
+			{#each skillTiersFor(variant) as { title, content } (title)}
+				{@render subSection({ title, content })}
+			{/each}
 		</div>
 
 		<div class="col gap-2">
@@ -110,7 +103,23 @@
 		</div>
 
 		<div class="col gap-2">
+			<h2>Working with people</h2>
+			{#each ABOUT_ME as { title, content } (title)}
+				{@render subSection({ title, content })}
+			{/each}
+		</div>
+	</section>
+
+	<section class="page col">
+		<div class="col gap-2">
 			<h2>Selected Projects</h2>
+			<p class="contact">
+				{#each RESUME_META.links as { label, url }, i (url)}
+					{#if i > 0}<span aria-hidden="true">·</span>{/if}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a class="link" href={url}>{label}</a>
+				{/each}
+			</p>
 			{#each projects as { name, madeAt, summary, impact, url } (name)}
 				{@render subSection({
 					title: `${name}${madeAt === 'Personal' ? '' : ` - ${madeAt}`}`,
@@ -158,7 +167,7 @@
 	}
 
 	.col {
-		@apply flex flex-col gap-3;
+		@apply flex flex-col gap-3.5;
 	}
 
 	h1 {
