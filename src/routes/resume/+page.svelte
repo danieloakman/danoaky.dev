@@ -19,7 +19,7 @@
 	const projects = $derived(projectsFor(variant));
 
 	/** Jobs rendered on page 1, the rest flow onto page 2. */
-	const PAGE_1_JOBS = 2;
+	const PAGE_1_JOBS = 3;
 </script>
 
 {#snippet subSection({ title, content, href }: { title?: string; content: string; href?: string })}
