@@ -81,10 +81,10 @@
 			</p>
 		</header>
 
-		<div class="col gap-2">
-			<h2>Skills</h2>
+		<div class="col gap-0.5">
+			<h2 class="mb-1">Skills</h2>
 			{#each skillTiersFor(variant) as { title, content } (title)}
-				<p class="leading-normal"><b>{title}:</b> {content}</p>
+				<p class="leading-snug"><b>{title}:</b> {content}</p>
 			{/each}
 		</div>
 
