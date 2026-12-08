@@ -59,7 +59,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered AI Co-Workers for a large financial services client, presenting progress and outcomes to executive stakeholders.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
@@ -67,7 +67,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered AI Co-Workers for a large financial services client, presenting progress and outcomes to executive stakeholders.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
@@ -191,8 +191,8 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 	});
 
 export const SUMMARY: PerVariant<string> = {
-	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering.',
-	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI.'
+	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Mentors engineers, communicates clearly with executives, and is at home in startup and remote teams.',
+	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Mentors engineers, communicates clearly with executives, and is at home in startup and remote teams.'
 };
 
 type SkillKey = keyof typeof SKILLS;
@@ -226,30 +226,6 @@ export const skillTiersFor = (variant: ResumeVariant) =>
 		title,
 		content: skills.map((key) => SKILLS[key].name).join(', ')
 	}));
-
-/** Soft-skill highlights, each backed by existing job, meeting and volunteering facts. */
-export const ABOUT_ME: { title: string; content: string }[] = [
-	{
-		title: 'Team player and mentor',
-		content:
-			'Collaborative team player who has mentored junior developers at Tiny Technologies and Auxilis.'
-	},
-	{
-		title: 'Clear communicator',
-		content:
-			'Communicates complex technical work clearly to both executives and university students.'
-	},
-	{
-		title: 'Adaptable and growing',
-		content:
-			'Has worked in startup and remote settings, and has moved from web and mobile work into production AI.'
-	},
-	{
-		title: 'Community-minded',
-		content:
-			'Volunteers with WIRES, transporting wildlife and supporting wombat pre-release programs.'
-	}
-];
 
 export interface ProjectCopy {
 	/** Plain-language description for a general audience. */

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
-		ABOUT_ME,
 		SUMMARY,
 		TUTORING,
 		jobsFor,
@@ -100,13 +99,6 @@
 		<div class="col gap-2">
 			{#each jobs.slice(PAGE_1_JOBS) as view (view.company)}
 				{@render job(view)}
-			{/each}
-		</div>
-
-		<div class="col gap-2">
-			<h2>Working with people</h2>
-			{#each ABOUT_ME as { title, content } (title)}
-				{@render subSection({ title, content })}
 			{/each}
 		</div>
 	</section>
