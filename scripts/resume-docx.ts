@@ -126,9 +126,9 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 
 	contactChildren.push(
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
-		new TextRun({ text: RESUME_META.location, size: 20 }),
+		linkRun(RESUME_META.linkedin.label, RESUME_META.linkedin.url),
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
-		linkRun(RESUME_META.linkedin.label, RESUME_META.linkedin.url)
+		new TextRun({ text: RESUME_META.location, size: 20 })
 	);
 
 	const children: Paragraph[] = [

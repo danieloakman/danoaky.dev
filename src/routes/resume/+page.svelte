@@ -74,10 +74,10 @@
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a href={RESUME_META.phoneHref}>{RESUME_META.phone}</a>
 				<span aria-hidden="true">·</span>
-				<span>{RESUME_META.location}</span>
-				<span aria-hidden="true">·</span>
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a class="link" href={RESUME_META.linkedin.url}>{RESUME_META.linkedin.label}</a>
+				<span aria-hidden="true">·</span>
+				<span>{RESUME_META.location}</span>
 			</p>
 		</header>
 
