@@ -101,9 +101,7 @@
 				{@render job(view)}
 			{/each}
 		</div>
-	</section>
 
-	<section class="page col">
 		<div class="col gap-2">
 			<h2>Selected Projects</h2>
 			<p class="contact">
