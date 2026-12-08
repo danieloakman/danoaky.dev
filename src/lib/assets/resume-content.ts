@@ -191,8 +191,8 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 	});
 
 export const SUMMARY: PerVariant<string> = {
-	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Mentors engineers, communicates clearly with executives, and is at home in startup and remote teams.',
-	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Mentors engineers, communicates clearly with executives, and is at home in startup and remote teams.'
+	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Mentors engineers and communicates clearly with executives and stakeholders. Experienced in startup and remote teams.',
+	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Mentors engineers and communicates clearly with executives and stakeholders. Experienced in startup and remote teams.'
 };
 
 type SkillKey = keyof typeof SKILLS;
