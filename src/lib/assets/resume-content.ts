@@ -160,7 +160,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 
 /** Single tutoring bullet, shown under Education & Professional Development. */
 export const TUTORING = {
-	title: 'University of Wollongong - Tutor (part-time)',
+	title: 'University of Wollongong - Tutor',
 	content:
 		'Tutored Indigenous university students through the Woolyungah Indigenous Centre, mentoring them on a regular schedule and adapting my teaching to each student’s needs.'
 };
