@@ -59,7 +59,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						'Delivered AI Co-Workers for a large financial services client, presenting progress and outcomes to executive stakeholders.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
@@ -67,7 +67,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Delivered AI Co-Workers for a large financial services client, presenting progress and outcomes to executive stakeholders.',
+						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
