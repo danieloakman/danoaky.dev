@@ -13,14 +13,13 @@ export const RESUME_META: ResumeMeta = {
 	links: [
 		{ label: 'danoaky.dev', url: 'https://danoaky.dev' },
 		{ label: 'github.com/danieloakman', url: 'https://github.com/danieloakman' },
-		{
-			label: 'linkedin.com/in/daniel-brown-7676161a0/',
-			url: 'https://www.linkedin.com/in/daniel-brown-7676161a0/'
-		},
 		{ label: 'npmjs.com/~danoaky', url: 'https://www.npmjs.com/~danoaky' }
 	],
 	location: 'Wollongong, NSW',
-	citizenship: 'Australian Citizen',
+	linkedin: {
+		label: 'linkedin.com/in/daniel-brown-7676161a0',
+		url: 'https://www.linkedin.com/in/daniel-brown-7676161a0/'
+	},
 	volunteering:
 		'Active WIRES volunteer, certified for Rescue and Immediate Care (native wildlife) and Identification and Treatment of wombat mange. Passionate about helping native wildlife, providing education to the community and assisting with wider population conservation projects.',
 	interests:

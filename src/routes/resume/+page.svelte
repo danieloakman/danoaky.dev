@@ -76,7 +76,8 @@
 				<span aria-hidden="true">·</span>
 				<span>{RESUME_META.location}</span>
 				<span aria-hidden="true">·</span>
-				<span>{RESUME_META.citizenship}</span>
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a class="link" href={RESUME_META.linkedin.url}>{RESUME_META.linkedin.label}</a>
 			</p>
 		</header>
 

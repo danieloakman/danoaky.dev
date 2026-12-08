@@ -128,7 +128,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
 		new TextRun({ text: RESUME_META.location, size: 20 }),
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
-		new TextRun({ text: RESUME_META.citizenship, size: 20 })
+		linkRun(RESUME_META.linkedin.label, RESUME_META.linkedin.url)
 	);
 
 	const children: Paragraph[] = [
