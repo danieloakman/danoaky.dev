@@ -84,7 +84,7 @@
 		<div class="col gap-2">
 			<h2>Skills</h2>
 			{#each skillTiersFor(variant) as { title, content } (title)}
-				{@render subSection({ title, content })}
+				<p class="leading-normal"><b>{title}:</b> {content}</p>
 			{/each}
 		</div>
 

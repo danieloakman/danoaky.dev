@@ -159,10 +159,14 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			children: contactChildren
 		}),
 		heading('Skills'),
-		...skillTiersFor(variant).flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
+		...skillTiersFor(variant).map(({ title, content }) =>
+			bodyParagraph({
+				children: [
+					new TextRun({ text: `${title}: `, bold: true, size: 20 }),
+					new TextRun({ text: content, size: 20 })
+				]
+			})
+		),
 		heading('Experience'),
 		...experienceParagraphs(jobsFor(variant)),
 		heading('Working with people'),

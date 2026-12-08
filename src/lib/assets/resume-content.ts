@@ -200,30 +200,24 @@ type SkillKey = keyof typeof SKILLS;
 const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 	ai: [
 		{ title: 'Core Stack', skills: ['TS', 'python', 'node', 'react', 'nextJs', 'reactNative'] },
-		{
-			title: 'AI & Data',
-			skills: ['AI', 'langChain', 'langGraph', 'n8n', 'flowise', 'awsTextract', 'ocr', 'postgresql']
-		},
-		{
-			title: 'Cloud & Infrastructure',
-			skills: ['aws', 'awsLambda', 'serverless', 'docker', 'ciCd', 'microservices']
-		},
-		{ title: 'Familiar', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
+		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
+		{ title: 'Cloud & Infrastructure', skills: ['aws', 'serverless', 'docker', 'ciCd'] },
+		{ title: 'Other Applications', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
 	],
 	app: [
 		{
 			title: 'Core Stack',
 			skills: ['TS', 'react', 'reactNative', 'reactNativeReanimated', 'nextJs', 'node']
 		},
-		{
-			title: 'AI & Data',
-			skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql', 'prisma']
-		},
+		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
 		{
 			title: 'Cloud & Infrastructure',
 			skills: ['aws', 'serverless', 'docker', 'ciCd', 'playwright']
 		},
-		{ title: 'Familiar', skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust'] }
+		{
+			title: 'Other Applications',
+			skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust']
+		}
 	]
 };
 
