@@ -261,7 +261,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			{
 				properties: {
 					page: {
-						margin: { top: 720, right: 720, bottom: 720, left: 720 }
+						margin: { top: 500, right: 720, bottom: 500, left: 720 }
 					}
 				},
 				children
