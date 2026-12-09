@@ -110,7 +110,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
-					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
+					'Contributed to TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
 					'Improved a large, established TypeScript codebase for clients.',
 					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
