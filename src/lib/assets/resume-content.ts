@@ -22,6 +22,8 @@ interface Stint {
 	type: Experience['type'];
 	/** Shown beside the roles, e.g. to flag a contract or concurrent work. */
 	note?: string;
+	/** Limit to these role titles, to give each role of a progression its own bullets. */
+	roleTitles?: string[];
 	bullets: PerVariant<string[]>;
 }
 
@@ -137,22 +139,37 @@ export const RESUME_JOBS: ResumeJob[] = [
 			},
 			{
 				type: 'full-time',
+				roleTitles: ['Team Lead'],
+				bullets: both([
+					'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
+					'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
+					'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+				])
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Senior Software Engineer'],
 				bullets: {
 					ai: [
-						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.',
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
-						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
-						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.'
 					],
 					app: [
-						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.',
-						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
-						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
-						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.'
 					]
 				}
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Software Engineer'],
+				bullets: both([
+					'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.'
+				])
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Trainee Software Engineer'],
+				bullets: both(['Joined as a trainee and progressed to Team Lead within five years.'])
 			}
 		]
 	}
@@ -181,10 +198,12 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 			location: first.location,
 			about: job.about[variant],
 			stints: entries.map(({ stint, experience }) => ({
-				roles: experience.roles.map((role, i) => ({
-					...role,
-					note: i === 0 ? stint.note : undefined
-				})),
+				roles: experience.roles
+					.filter(({ title }) => !stint.roleTitles || stint.roleTitles.includes(title))
+					.map((role, i) => ({
+						...role,
+						note: i === 0 ? stint.note : undefined
+					})),
 				bullets: stint.bullets[variant]
 			}))
 		};
