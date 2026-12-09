@@ -121,7 +121,7 @@
 			<a class="link text-[12px]" href="https://danoaky.dev/projects">View all my projects</a>
 		</div>
 
-		<div class="col gap-2">
+		<div class="col gap-0.5">
 			<h2>Education & Professional Development</h2>
 			{#each EDUCATION as { institution, award, end } (institution)}
 				{@render subSection({
