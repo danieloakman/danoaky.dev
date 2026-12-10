@@ -101,7 +101,7 @@ function experienceParagraphs(items: ResumeJobView[]) {
 						tabStops: [{ type: TabStopType.RIGHT, position: RIGHT_TAB }],
 						children: [
 							new TextRun({ text: `${title}${note ? ` (${note})` : ''}`, bold: true, size: 22 }),
-							new TextRun({ text: ` - ${dates.start} - ${dates.end}`, color: MUTED, size: 20 })
+							new TextRun({ text: `\t${dates.start} - ${dates.end}`, color: MUTED, size: 20 })
 						]
 					})
 				);
