@@ -47,7 +47,8 @@
 					{@const dates = formatStartEndDates(start, end)}
 					<div class="role">
 						<span class="font-semibold">{title}{note ? ` (${note})` : ''}</span>
-						<span class="text-[11px] whitespace-nowrap opacity-60">{dates.start} - {dates.end}</span
+						<span class="text-[11px] whitespace-nowrap opacity-60"
+							>- {dates.start} - {dates.end}</span
 						>
 					</div>
 				{/each}
@@ -201,6 +202,6 @@
 	}
 
 	.role {
-		@apply flex items-baseline justify-between gap-x-3;
+		@apply flex items-baseline gap-x-2;
 	}
 </style>
