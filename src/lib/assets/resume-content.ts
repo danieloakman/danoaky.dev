@@ -22,6 +22,8 @@ interface Stint {
 	type: Experience['type'];
 	/** Shown beside the roles, e.g. to flag a contract or concurrent work. */
 	note?: string;
+	/** Limit to these role titles, to give each role of a progression its own bullets. */
+	roleTitles?: string[];
 	bullets: PerVariant<string[]>;
 }
 
@@ -59,15 +61,15 @@ export const RESUME_JOBS: ResumeJob[] = [
 				type: 'full-time',
 				bullets: {
 					ai: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered production AI Co-Workers for a large financial services client, automating routine business processes so staff could focus on higher-value work.',
 						'Engineered production LLM assistants and multi-agent workflows (LangChain, LangGraph, n8n, Flowise) to automate business tasks and processes.',
 						'Built retrieval-augmented generation (RAG) pipelines with tool calling and agent planning, so models answer from grounded context and take reliable actions.',
 						'Implemented guardrails and context management to keep model behaviour controllable in production.',
-						'Engineered scalable, dependable document AI pipelines on AWS Textract.',
+						'Engineered scalable, dependable document AI pipelines on AWS Textract, turning unstructured documents into structured, validated data that staff previously processed by hand.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms and intelligent automation.'
 					],
 					app: [
-						'Delivered AI Co-Workers for a large financial services client, improving efficiency and saving time on time-consuming tasks.',
+						'Delivered production AI Co-Workers for a large financial services client, automating routine business processes so staff could focus on higher-value work.',
 						'Engineered LLM assistants and automated workflows (LangChain, LangGraph, n8n, Flowise) that take routine business tasks off people’s plates.',
 						'Implemented guardrails and context management so AI features behave reliably in production.',
 						'Spearheaded the move of legacy systems toward AI-enabled platforms.'
@@ -110,7 +112,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 			{
 				type: 'full-time',
 				bullets: both([
-					'Developed TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
+					'Contributed to TinyMCE, used by 1.5M+ developers and downloaded 6M+ times a month on npm; its React, Vue and Angular integrations alone see 3.4M+, 780K+ and 620K+ monthly downloads.',
 					'Improved a large, established TypeScript codebase for clients.',
 					'Upgraded the React, Angular, Vue and Svelte integrations for TinyMCE 7, the latest version at the time.',
 					'Automated CI/CD and Playwright testing to protect reliability and quality, the automation-first habits now applied to production AI pipelines.',
@@ -137,22 +139,37 @@ export const RESUME_JOBS: ResumeJob[] = [
 			},
 			{
 				type: 'full-time',
+				roleTitles: ['Team Lead'],
+				bullets: both([
+					'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
+					'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
+					'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+				])
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Senior Software Engineer'],
 				bullets: {
 					ai: [
-						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.',
 						'Architected and operated production AI-driven document processing (OCR and data extraction) at scale, including the parser that still powers Validate.',
-						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
-						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+						'Processed hundreds of thousands of documents, including bank statements and utility bills such as gas and electricity, on horizontally scaling AWS infrastructure.'
 					],
 					app: [
-						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.',
-						'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.',
-						'Led and mentored developers as Team Lead, working across Product, Engineering and Operations; teams ranged from two to ten people.',
-						'Authored the company coding standards, required for SOC2 compliance, and maintained the shared core library used across Auxilis applications.',
-						'Presented complex projects to executives, external stakeholders and remote teams in an Agile startup.'
+						'Shipped 50+ services delivering robust, complex document-parsing solutions on horizontally scaling AWS infrastructure.'
 					]
 				}
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Software Engineer'],
+				bullets: both([
+					'Engineered web apps and scalable serverless backends and microservices in TypeScript, Node and Python.'
+				])
+			},
+			{
+				type: 'full-time',
+				roleTitles: ['Trainee Software Engineer'],
+				bullets: both(['Joined as a trainee and progressed to Team Lead within five years.'])
 			}
 		]
 	}
@@ -160,7 +177,7 @@ export const RESUME_JOBS: ResumeJob[] = [
 
 /** Single tutoring bullet, shown under Education & Professional Development. */
 export const TUTORING = {
-	title: 'University of Wollongong - Tutor (part-time)',
+	title: 'University of Wollongong - Tutor',
 	content:
 		'Tutored Indigenous university students through the Woolyungah Indigenous Centre, mentoring them on a regular schedule and adapting my teaching to each student’s needs.'
 };
@@ -181,18 +198,20 @@ export const jobsFor = (variant: ResumeVariant): ResumeJobView[] =>
 			location: first.location,
 			about: job.about[variant],
 			stints: entries.map(({ stint, experience }) => ({
-				roles: experience.roles.map((role, i) => ({
-					...role,
-					note: i === 0 ? stint.note : undefined
-				})),
+				roles: experience.roles
+					.filter(({ title }) => !stint.roleTitles || stint.roleTitles.includes(title))
+					.map((role, i) => ({
+						...role,
+						note: i === 0 ? stint.note : undefined
+					})),
 				bullets: stint.bullets[variant]
 			}))
 		};
 	});
 
 export const SUMMARY: PerVariant<string> = {
-	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering.',
-	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI.'
+	ai: 'Senior Software Engineer and technical leader with 8+ years of experience. Building production AI systems (LLM assistants, agentic workflows, RAG) on a base of mature web, mobile and distributed-systems engineering. Mentors engineers, communicates clearly with clients and stakeholders, and has worked in environments from startups to large, distributed teams.',
+	app: 'Senior Software Engineer and technical leader with 8+ years of experience. Delivering fast, reliable web and mobile apps end to end, with growing depth in production AI. Mentors engineers, communicates clearly with clients and stakeholders, and has worked in environments from startups to large, distributed teams.'
 };
 
 type SkillKey = keyof typeof SKILLS;
@@ -200,30 +219,27 @@ type SkillKey = keyof typeof SKILLS;
 const SKILL_TIERS: PerVariant<{ title: string; skills: SkillKey[] }[]> = {
 	ai: [
 		{ title: 'Core Stack', skills: ['TS', 'python', 'node', 'react', 'nextJs', 'reactNative'] },
+		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
+		{ title: 'Cloud & Infrastructure', skills: ['aws', 'serverless', 'docker', 'ciCd'] },
 		{
-			title: 'AI & Data',
-			skills: ['AI', 'langChain', 'langGraph', 'n8n', 'flowise', 'awsTextract', 'ocr', 'postgresql']
-		},
-		{
-			title: 'Cloud & Infrastructure',
-			skills: ['aws', 'awsLambda', 'serverless', 'docker', 'ciCd', 'microservices']
-		},
-		{ title: 'Familiar', skills: ['golang', 'rust', 'angular', 'svelte', 'graphql'] }
+			title: 'Other Applications',
+			skills: ['golang', 'rust', 'nix', 'angular', 'svelte', 'graphql']
+		}
 	],
 	app: [
 		{
 			title: 'Core Stack',
 			skills: ['TS', 'react', 'reactNative', 'reactNativeReanimated', 'nextJs', 'node']
 		},
-		{
-			title: 'AI & Data',
-			skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql', 'prisma']
-		},
+		{ title: 'AI & Data', skills: ['AI', 'langChain', 'langGraph', 'awsTextract', 'postgresql'] },
 		{
 			title: 'Cloud & Infrastructure',
 			skills: ['aws', 'serverless', 'docker', 'ciCd', 'playwright']
 		},
-		{ title: 'Familiar', skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust'] }
+		{
+			title: 'Other Applications',
+			skills: ['python', 'angular', 'svelte', 'capacitor', 'golang', 'rust', 'nix']
+		}
 	]
 };
 
@@ -232,30 +248,6 @@ export const skillTiersFor = (variant: ResumeVariant) =>
 		title,
 		content: skills.map((key) => SKILLS[key].name).join(', ')
 	}));
-
-/** Soft-skill highlights, each backed by existing job, meeting and volunteering facts. */
-export const ABOUT_ME: { title: string; content: string }[] = [
-	{
-		title: 'Team player and mentor',
-		content:
-			'Collaborative team player who has mentored junior developers at Tiny Technologies and Auxilis.'
-	},
-	{
-		title: 'Clear communicator',
-		content:
-			'Communicates complex technical work clearly to both executives and university students.'
-	},
-	{
-		title: 'Adaptable and growing',
-		content:
-			'Has worked in startup and remote settings, and has moved from web and mobile work into production AI.'
-	},
-	{
-		title: 'Community-minded',
-		content:
-			'Volunteers with WIRES, transporting wildlife and supporting wombat pre-release programs.'
-	}
-];
 
 export interface ProjectCopy {
 	/** Plain-language description for a general audience. */

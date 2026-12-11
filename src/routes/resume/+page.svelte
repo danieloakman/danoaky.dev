@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
-		ABOUT_ME,
 		SUMMARY,
 		TUTORING,
 		jobsFor,
@@ -19,7 +18,7 @@
 	const projects = $derived(projectsFor(variant));
 
 	/** Jobs rendered on page 1, the rest flow onto page 2. */
-	const PAGE_1_JOBS = 2;
+	const PAGE_1_JOBS = 3;
 </script>
 
 {#snippet subSection({ title, content, href }: { title?: string; content: string; href?: string })}
@@ -74,16 +73,17 @@
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a href={RESUME_META.phoneHref}>{RESUME_META.phone}</a>
 				<span aria-hidden="true">·</span>
-				<span>{RESUME_META.location}</span>
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a class="link" href={RESUME_META.linkedin.url}>{RESUME_META.linkedin.label}</a>
 				<span aria-hidden="true">·</span>
-				<span>{RESUME_META.citizenship}</span>
+				<span>{RESUME_META.location}</span>
 			</p>
 		</header>
 
-		<div class="col gap-2">
-			<h2>Skills</h2>
+		<div class="col gap-0">
+			<h2 class="mb-0.5">Skills</h2>
 			{#each skillTiersFor(variant) as { title, content } (title)}
-				{@render subSection({ title, content })}
+				<p class="leading-tight"><b>{title}:</b> {content}</p>
 			{/each}
 		</div>
 
@@ -103,15 +103,6 @@
 		</div>
 
 		<div class="col gap-2">
-			<h2>Working with people</h2>
-			{#each ABOUT_ME as { title, content } (title)}
-				{@render subSection({ title, content })}
-			{/each}
-		</div>
-	</section>
-
-	<section class="page col">
-		<div class="col gap-2">
 			<h2>Selected Projects</h2>
 			<p class="contact">
 				{#each RESUME_META.links as { label, url }, i (url)}
@@ -130,8 +121,8 @@
 			<a class="link text-[12px]" href="https://danoaky.dev/projects">View all my projects</a>
 		</div>
 
-		<div class="col gap-2">
-			<h2>Education & Professional Development</h2>
+		<div class="flex flex-col gap-1">
+			<h2 class="mb-1">Education & Professional Development</h2>
 			{#each EDUCATION as { institution, award, end } (institution)}
 				{@render subSection({
 					title: institution,

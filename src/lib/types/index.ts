@@ -65,7 +65,7 @@ export interface ResumeMeta {
 	phoneHref: string;
 	links: ResumeLink[];
 	location: string;
-	citizenship: string;
+	linkedin: ResumeLink;
 	volunteering: string;
 	interests: string;
 }

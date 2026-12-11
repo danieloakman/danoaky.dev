@@ -1,6 +1,5 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
-	ABOUT_ME,
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
@@ -126,9 +125,9 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 
 	contactChildren.push(
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
-		new TextRun({ text: RESUME_META.location, size: 20 }),
+		linkRun(RESUME_META.linkedin.label, RESUME_META.linkedin.url),
 		new TextRun({ text: ' · ', color: MUTED, size: 20 }),
-		new TextRun({ text: RESUME_META.citizenship, size: 20 })
+		new TextRun({ text: RESUME_META.location, size: 20 })
 	);
 
 	const children: Paragraph[] = [
@@ -159,17 +158,16 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			children: contactChildren
 		}),
 		heading('Skills'),
-		...skillTiersFor(variant).flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
+		...skillTiersFor(variant).map(({ title, content }) =>
+			bodyParagraph({
+				children: [
+					new TextRun({ text: `${title}: `, bold: true, size: 20 }),
+					new TextRun({ text: content, size: 20 })
+				]
+			})
+		),
 		heading('Experience'),
 		...experienceParagraphs(jobsFor(variant)),
-		heading('Working with people'),
-		...ABOUT_ME.flatMap(({ title, content }) => [
-			subHeading(title),
-			bodyParagraph({ children: [new TextRun({ text: content, size: 20 })] })
-		]),
 		heading('Selected Projects'),
 		bodyParagraph({
 			children: RESUME_META.links.flatMap(({ label, url }, i) => [
@@ -263,7 +261,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 			{
 				properties: {
 					page: {
-						margin: { top: 720, right: 720, bottom: 720, left: 720 }
+						margin: { top: 500, right: 720, bottom: 500, left: 720 }
 					}
 				},
 				children
