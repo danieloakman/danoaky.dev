@@ -31,4 +31,34 @@ Element.prototype.animate ??= function animate() {
 	} as unknown as Animation;
 };
 
+// jsdom does not expose localStorage for opaque origins; provide an in-memory stub
+let hasLocalStorage: boolean;
+try {
+	hasLocalStorage = typeof window.localStorage !== 'undefined';
+} catch {
+	hasLocalStorage = false;
+}
+if (!hasLocalStorage) {
+	const store = new Map<string, string>();
+	const storage: Storage = {
+		get length() {
+			return store.size;
+		},
+		clear: () => store.clear(),
+		getItem: (key) => store.get(key) ?? null,
+		key: (index) => [...store.keys()][index] ?? null,
+		removeItem: (key) => {
+			store.delete(key);
+		},
+		setItem: (key, value) => {
+			store.set(key, String(value));
+		}
+	};
+	Object.defineProperty(window, 'localStorage', {
+		configurable: true,
+		enumerable: true,
+		value: storage
+	});
+}
+
 // add more mocks here if you need them
