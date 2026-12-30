@@ -5,7 +5,8 @@ import {
 	jobsFor,
 	parseVariant,
 	projectsFor,
-	skillTiersFor
+	skillTiersFor,
+	withResumeSource
 } from './resume-content';
 
 describe('resume content', () => {
@@ -47,5 +48,20 @@ describe('resume content', () => {
 		expect(parseVariant('app')).toBe('app');
 		expect(parseVariant('nope')).toBe('ai');
 		expect(parseVariant(null)).toBe('ai');
+	});
+
+	it('adds the source param to danoaky.dev links only', () => {
+		expect(withResumeSource('https://danoaky.dev', 'resume-pdf')).toBe(
+			'https://danoaky.dev/?source=resume-pdf'
+		);
+		expect(withResumeSource('https://danoaky.dev/projects', 'resume-docx')).toBe(
+			'https://danoaky.dev/projects?source=resume-docx'
+		);
+		expect(withResumeSource('https://danoaky.dev#EXPERIENCE', 'resume-pdf')).toBe(
+			'https://danoaky.dev/?source=resume-pdf#EXPERIENCE'
+		);
+		expect(withResumeSource('https://github.com/danieloakman', 'resume-pdf')).toBe(
+			'https://github.com/danieloakman'
+		);
 	});
 });
