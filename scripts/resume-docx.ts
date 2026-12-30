@@ -1,12 +1,14 @@
 import { EDUCATION, RESUME_META } from '../src/lib/assets/content';
 import {
+	RESUME_SOURCE,
 	type ResumeJobView,
 	type ResumeVariant,
 	SUMMARY,
 	TUTORING,
 	jobsFor,
 	projectsFor,
-	skillTiersFor
+	skillTiersFor,
+	withResumeSource
 } from '../src/lib/assets/resume-content';
 import { formatStartEndDates } from '../src/lib/utils/dates';
 import {
@@ -61,13 +63,6 @@ function bullet(text: string) {
 	});
 }
 
-function subHeading(text: string) {
-	return bodyParagraph({
-		spacing: { before: 60, after: 20 },
-		children: [new TextRun({ text, bold: true, size: 20 })]
-	});
-}
-
 /** Right edge of the text area (A4 width 11906 minus 720 margins either side). */
 const RIGHT_TAB = 10466;
 
@@ -115,6 +110,8 @@ function experienceParagraphs(items: ResumeJobView[]) {
 
 export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 	const generatedOn = new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney' });
+	// Every danoaky.dev link carries the DOCX source.
+	const source = RESUME_SOURCE.docx;
 	const selectedProjects = projectsFor(variant);
 
 	const contactChildren = [
@@ -145,7 +142,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 							underline: {}
 						})
 					],
-					link: RESUME_META.siteUrl
+					link: withResumeSource(RESUME_META.siteUrl, source)
 				})
 			]
 		}),
@@ -172,7 +169,7 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 		bodyParagraph({
 			children: RESUME_META.links.flatMap(({ label, url }, i) => [
 				...(i > 0 ? [new TextRun({ text: ' · ', color: MUTED, size: 20 })] : []),
-				linkRun(label, url)
+				linkRun(label, withResumeSource(url, source))
 			])
 		}),
 		...selectedProjects.flatMap(({ name, madeAt, summary, impact, url }) => {
@@ -191,7 +188,9 @@ export function buildResumeDocument(variant: ResumeVariant = 'ai') {
 		}),
 		bodyParagraph({
 			spacing: { before: 60, after: 80 },
-			children: [linkRun('View all my projects', 'https://danoaky.dev/projects')]
+			children: [
+				linkRun('View all my projects', withResumeSource(`${RESUME_META.siteUrl}/projects`, source))
+			]
 		}),
 		heading('Education & Professional Development'),
 		...EDUCATION.map(({ institution, award, end }) =>

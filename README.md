@@ -48,6 +48,16 @@ The site is prerendered, so the token is read at **build time** (`$env/static/pu
 
 Token: Cloudflare dashboard > Analytics & Logs > Web Analytics > Manage site > the `token` in the `data-cf-beacon` snippet.
 
+### Tracked events
+
+Cloudflare Web Analytics ignores query strings and has no custom event API, so tracked values are sent as page paths through the beacon's History API hook:
+
+- **Resume source**: resume exports link to danoaky.dev with `?source=resume-pdf` (PDF) or `?source=resume-docx` (DOCX). On landing, the site reports `/from/resume-pdf` or `/from/resume-docx` (with any page path appended, e.g. `/from/resume-pdf/projects`) and strips the param so the clean URL shows.
+- **Resume downloads**: clicks on `resume*.pdf` / `resume*.docx` report `/downloads/<file name without extension>` (e.g. `/downloads/resume-pdf`).
+- **Outbound clicks**: clicks on external links report `/outbound/<host>` (e.g. `/outbound/github.com`, `/outbound/linkedin.com`); `mailto:` links report `/outbound/email`.
+
+These are virtual paths only: the browser URL is restored straight away.
+
 No CSP is configured in this repo (no `_headers`, no `kit.csp`). If one is added, allow `script-src https://static.cloudflareinsights.com/beacon.min.js` and `connect-src https://cloudflareinsights.com`.
 
 ## Generating Resume

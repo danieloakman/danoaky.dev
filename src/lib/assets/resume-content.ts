@@ -14,6 +14,22 @@ export type ResumeVariant = (typeof RESUME_VARIANTS)[number];
 export const parseVariant = (value: string | null | undefined): ResumeVariant =>
 	RESUME_VARIANTS.find((v) => v === value) ?? 'ai';
 
+/** `source` query param on danoaky.dev links in each resume export. */
+export const RESUME_SOURCE = {
+	pdf: 'resume-pdf',
+	docx: 'resume-docx'
+} as const;
+export type ResumeSource = (typeof RESUME_SOURCE)[keyof typeof RESUME_SOURCE];
+export const RESUME_SOURCE_VALUES = [RESUME_SOURCE.pdf, RESUME_SOURCE.docx] as const;
+
+/** Add the export's `source` param to a danoaky.dev link, leaving other links alone. */
+export const withResumeSource = (url: string, source: ResumeSource): string => {
+	const parsed = new URL(url);
+	if (parsed.hostname.replace(/^www\./, '') !== 'danoaky.dev') return url;
+	parsed.searchParams.set('source', source);
+	return parsed.href;
+};
+
 type PerVariant<T> = Record<ResumeVariant, T>;
 const both = <T>(value: T): PerVariant<T> => ({ ai: value, app: value });
 
