@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { EDUCATION, RESUME_META } from '$lib/assets/content';
 	import {
+		RESUME_SOURCE,
 		SUMMARY,
 		TUTORING,
 		jobsFor,
 		projectsFor,
-		skillTiersFor
+		skillTiersFor,
+		withResumeSource
 	} from '$lib/assets/resume-content';
 	import type { ResumeJobView } from '$lib/assets/resume-content';
 	import { formatStartEndDates } from '$lib/utils/dates';
@@ -16,6 +18,12 @@
 	const variant = $derived(data.variant);
 	const jobs = $derived(jobsFor(variant));
 	const projects = $derived(projectsFor(variant));
+
+	// Captured to PDF, so every danoaky.dev link carries the PDF source.
+	const source = RESUME_SOURCE.pdf;
+	const siteUrl = withResumeSource(RESUME_META.siteUrl, source);
+	const experienceUrl = withResumeSource(`${RESUME_META.siteUrl}#EXPERIENCE`, source);
+	const projectsUrl = withResumeSource(`${RESUME_META.siteUrl}/projects`, source);
 
 	/** Jobs rendered on page 1, the rest flow onto page 2. */
 	const PAGE_1_JOBS = 3;
@@ -65,7 +73,7 @@
 	<section class="page col">
 		<header class="col gap-2">
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-			<a href={RESUME_META.siteUrl} class="anchor"><h1>{RESUME_META.name}</h1></a>
+			<a href={siteUrl} class="anchor"><h1>{RESUME_META.name}</h1></a>
 			<p class="leading-snug">{SUMMARY[variant]}</p>
 			<p class="contact">
 				<a href="mailto:{RESUME_META.email}">{RESUME_META.email}</a>
@@ -88,7 +96,8 @@
 		</div>
 
 		<div class="col gap-2">
-			<h2><a href="https://danoaky.dev#EXPERIENCE">Experience</a></h2>
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+			<h2><a href={experienceUrl}>Experience</a></h2>
 			{#each jobs.slice(0, PAGE_1_JOBS) as view (view.company)}
 				{@render job(view)}
 			{/each}
@@ -108,7 +117,7 @@
 				{#each RESUME_META.links as { label, url }, i (url)}
 					{#if i > 0}<span aria-hidden="true">·</span>{/if}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a class="link" href={url}>{label}</a>
+					<a class="link" href={withResumeSource(url, source)}>{label}</a>
 				{/each}
 			</p>
 			{#each projects as { name, madeAt, summary, impact, url } (name)}
@@ -118,7 +127,8 @@
 					href: url
 				})}
 			{/each}
-			<a class="link text-[12px]" href="https://danoaky.dev/projects">View all my projects</a>
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+			<a class="link text-[12px]" href={projectsUrl}>View all my projects</a>
 		</div>
 
 		<div class="flex flex-col gap-1">
